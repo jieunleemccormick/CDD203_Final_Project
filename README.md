@@ -33,13 +33,11 @@ Data loading and configuration are handled by `src/data.py` and `src/data_qc.py`
 
 Shared gene-program discovery is implemented in `src/onmf_programs.py`. Genes can first be filtered by negative-binomial-style variability using `nb_cv_filter()`, which ranks genes by squared coefficient of variation. `fit_onmf()` fits a non-negative matrix factorization model using scikit-learn `NMF`, returning per-cell program usage scores, program loadings, and the fitted model. `consensus_onmf()` repeats oNMF across multiple random seeds and averages the resulting program components to provide a simple consensus representation. Continuous program scores are converted into a common ternary D-SPIN state space using `discretize_program_scores()`, which fits a three-cluster K-means model separately for each program and maps ordered cluster centers to `-1`, `0`, and `1`.
 
-The program-level D-SPIN model is implemented in `src/dspin_program.py`. The core state model represents each cell or perturbation response as a vector of ternary program states `s_i in {-1, 0, 1}`. The program-state energy is computed as an interaction term plus an optional perturbation or field term:
+The program-level D-SPIN model is implemented in `src/dspin_program.py`. The core state model represents each cell or perturbation response as a vector of ternary program states $s_i \in \{-1, 0, 1\}$. The program-state energy is computed as an interaction term plus an optional perturbation or field term:
 
-```text
-E(s) = sum_ij J_ij s_i s_j + sum_i h_i s_i
-```
+$$E(\mathbf{s}) = \sum_{i,j} J_{ij} s_i s_j + \sum_i h_i s_i$$
 
-Here, `J` is the inferred context-specific program interaction matrix and `h` is a program-level response vector. `program_energy()` evaluates this score. `fit_context_dspin()` provides the project scaffold's lightweight context-specific fitting implementation: it centers the observed ternary states, estimates a covariance-like program interaction matrix, applies an L1-style soft threshold to reduce weak edges, removes the diagonal, and returns both the inferred `J` matrix and the control-state mean vector as `h_control`. The undirected `J` matrix is interpreted as coordinated or opposing program-state structure within a stimulation context, not as a causal graph.
+Here, $\mathbf{J}$ is the inferred context-specific program interaction matrix and $\mathbf{h}$ is a program-level response vector. `program_energy()` evaluates this score. `fit_context_dspin()` provides the project scaffold's lightweight context-specific fitting implementation: it centers the observed ternary states, estimates a covariance-like program interaction matrix, applies an L1-style soft threshold to reduce weak edges, removes the diagonal, and returns both the inferred `J` matrix and the control-state mean vector as `h_control`. The undirected `J` matrix is interpreted as coordinated or opposing program-state structure within a stimulation context, not as a causal graph.
 
 Context rewiring is represented by comparing inferred `J` matrices across stimulation contexts. `delta_j()` computes the difference between two context matrices, and `ranked_rewiring_edges()` extracts all upper-triangle program-pair changes, ranks them by absolute `Delta J`, and returns a table of the strongest inferred context-specific rewiring events. `clamp_states()` supports in-silico state clamping by fixing selected program dimensions to specified ternary values. `edge_sensitivity()` perturbs a selected edge in `J` to support sensitivity-style notebook demonstrations.
 
@@ -52,11 +50,11 @@ Baselines, simulation helpers, and evaluation utilities provide lightweight vali
 
 Core program-state model:
 
-```text
-P(s | J, h_n) proportional to exp(sum_ij J_ij s_i s_j + sum_i h_i^(n) s_i)
-```
+$$P(\mathbf{s} \mid \mathbf{J}, \mathbf{h}^{(n)}) \propto \exp\left(\sum_{i,j} J_{ij} s_i s_j + \sum_i h_i^{(n)} s_i\right)$$
 
-where `s_i` is a ternary program state in `{-1, 0, 1}`, `J` is the inferred context-specific program interaction landscape, and `h_n` is the perturbation response vector.
+
+where $s_i \in \{-1, 0, 1\}$ is a ternary program state, $\mathbf{J}$ is the inferred context-specific program interaction landscape, and $\mathbf{h}^{(n)}$ is the perturbation response vector.
+
 
 Main scientific dataset:
 
