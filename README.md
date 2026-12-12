@@ -1,4 +1,4 @@
-# CDD203 D-SPIN Inflammaging
+# CDD203 A context-aware map of inflammaging regulation
 
 Portfolio-quality D-SPIN project scaffold for modeling context-specific immune regulatory networks and predicted inflammatory aging-signature modulation in primary human CD4+ T cells.
 
