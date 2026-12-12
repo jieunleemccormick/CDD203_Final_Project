@@ -14,7 +14,8 @@ Single-cell perturbation studies often report perturbation-level differential ex
 ## Project Overview
 
 Processed CZI Zhu Perturb-seq resources feed into QC, shared oNMF, ternary program-state discretization, context-specific D-SPIN fitting, regulator inference, aging-signature projection, in-silico clamping, candidate ranking, and final figures/reports.
-![alt text](<AD203 Final Project Overview.jpeg>)
+![Uploading AD203 Final Project Overview.jpeg…]()
+
 
 
 ## Method and Usage
