@@ -67,6 +67,7 @@ Aging phenotype:
 - External OneK1K-derived CD4+ T-cell age-associated DE signature.
 - Zhu stimulation contexts are not age labels.
 
+<img width="1896" height="1067" alt="AD203 Technical architecture overview" src="https://github.com/user-attachments/assets/4e8debf4-edcc-437a-b2fd-dc4aebb9c8fd" />
 
 
 ### 2. Instructions for Others to Run the Code or Use the Tool
