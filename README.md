@@ -19,12 +19,11 @@ Processed CZI Zhu Perturb-seq resources feed into QC, shared oNMF, ternary progr
 
 
 
-
 ## Method and Usage
 
 ### 1. Technical Description of the Method and Implementation
 
-This project implements a reproducible D-SPIN-based workflow for modeling context-specific immune regulatory landscapes and predicting how CRISPRi perturbations may oppose a CD4+ T-cell aging-associated expression signature. The main scientific dataset is the Zhu et al. primary human CD4+ T-cell genome-scale CRISPRi Perturb-seq dataset, with four donors and three CD3/CD28/CD2 re-stimulation contexts: `Rest`, `Stim8hr`, and `Stim48hr`. These contexts are treated as stimulation states, not age labels. Aging-associated interpretation is introduced separately by projecting an external OneK1K-derived CD4+ T-cell aging differential-expression signature into the learned program space.
+This project implements a reproducible D-SPIN-based workflow (Jiang et al., Cell 2026, Ref.2) for modeling context-specific immune regulatory landscapes and predicting how CRISPRi perturbations may oppose a CD4+ T-cell aging-associated expression signature. The main scientific dataset is the primary human CD4+ T-cell genome-scale CRISPRi Perturb-seq dataset (Zhu et al., Cell 2026, Ref.1), with four donors and three CD3/CD28/CD2 re-stimulation contexts: `Rest`, `Stim8hr`, and `Stim48hr`. These contexts are treated as stimulation states, not age labels. Aging-associated interpretation is introduced separately by projecting an external OneK1K-derived CD4+ T-cell aging differential-expression signature into the learned program space.
 
 The repository is organized as a lightweight, modular analysis package. The full analysis is represented by notebooks in `notebooks/`, presentation-oriented notebooks in `presentation_demo/`, reusable implementation code in `src/`, configuration in `configs/pipeline_config.yaml`, and tests in `tests/`. 
 
@@ -188,5 +187,13 @@ pytest tests
 ## Names
 
 Project: `CDD203_DSPIN_Inflammaing`
+
+
+## References
+
+1. Cell 2026 Vol. 189 Issue 22 Pages 6988, R. Zhu, E. Dann, J. Yan, J. Reyes Retana, R. Goto, R. C. Guitche, et al., Genome-scale perturb-seq in primary human CD4(+) T cells maps context-specific regulators of T cell programs and human immune traits
+2. Cell 2026 Vol. 189 Issue 13 Pages 4159, J. Jiang, S. Chen, T. Tsou, C. S. McGinnis, T. Khazaei, Q. Zhu, et al., D-SPIN constructs regulatory network models from scRNA-seq that reveal organizing principles of perturbation response
+3. Nat Rev Endocrinol 2018 Vol. 14 Issue 10 Pages 576, C. Franceschi, P. Garagnani, P. Parini, C. Giuliani and A. Santoro, Inflammaging: a new immune-metabolic viewpoint for age-related diseases
+4. Nat Aging 2025 Vol. 5 Issue 8 Pages 1441, C. Franceschi, F. Olivieri, A. Moskalev, M. Ivanchenko and A. Santoro, Toward precision interventions and metrics of inflammaging
 
 
