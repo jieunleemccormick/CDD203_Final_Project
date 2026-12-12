@@ -1,0 +1,17 @@
+anndata
+h5py
+ipykernel
+jupyterlab
+matplotlib
+numpy
+pandas
+POT
+pytest
+pyyaml
+scanpy
+scikit-learn
+scipy
+seaborn
+streamlit
+torch
+tqdm

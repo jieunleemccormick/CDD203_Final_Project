@@ -1,0 +1,30 @@
+project_name: CDD203_DSPIN_Inflammaing
+source_project: "/Users/jieunlee/Library/CloudStorage/Dropbox/UCSF AICD3 2025/VS code/AWS EC2/My Project/Inflammagng Prediction/DSPIN_inflammaing"
+contexts:
+  - Rest
+  - Stim8hr
+  - Stim48hr
+donors:
+  - D1
+  - D2
+  - D3
+  - D4
+programs:
+  n_programs: 20
+  state_values: [-1, 0, 1]
+source_locations:
+  qc: "2_preprocessing/data/cell_level"
+  processed: "2_preprocessing/data/processed"
+  onmf_programs: "3_modeling_DSPIN/results/onmf_programs"
+  dspin_states: "3_modeling_DSPIN/data/dspin_states"
+  networks: "3_modeling_DSPIN/results/dspin_j"
+  rewiring: "3_modeling_DSPIN/results"
+  aging_projection: "4_in_silico_perturbation/results/aging_projection"
+  rankings: "4_in_silico_perturbation/results/donor_robustness"
+  mechanisms: "4_in_silico_perturbation/results/candidate_mechanisms"
+  figures: "5_umap_visualization/results/figures"
+  reports: "8_reports/results/reports"
+interpretation_rules:
+  no_aging_labels_for_zhu_cells: true
+  no_rejuvenation_language: true
+  undirected_program_j_is_not_causal: true
